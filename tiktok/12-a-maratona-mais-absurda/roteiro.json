@@ -1,0 +1,74 @@
+{
+  "voz": "pt-BR-AntonioNeural",
+  "velocidade": "+10%",
+  "tom": "-3Hz",
+  "falas": [
+    {
+      "id": "hook",
+      "texto": "Na maratona mais absurda da história, o primeiro a chegar tinha ido de carro... e o campeão correu com veneno de rato no corpo.",
+      "velocidade": "+4%",
+      "tom": "-5Hz"
+    },
+    {
+      "id": "hook2",
+      "texto": "E isso nem foi o mais estranho.",
+      "velocidade": "+6%"
+    },
+    {
+      "id": "contexto",
+      "texto": "Olimpíadas de 1904, em Saint Louis, nos Estados Unidos. Mais de trinta graus, estrada de terra, e carros jogando poeira na cara dos corredores.",
+      "velocidade": "+10%",
+      "tom": "-4Hz"
+    },
+    {
+      "id": "agua",
+      "texto": "E o organizador queria estudar a desidratação: em quarenta quilômetros, um só ponto oficial de água.",
+      "velocidade": "+8%"
+    },
+    {
+      "id": "lorz",
+      "texto": "Perto do quilômetro quinze, o americano Fred Lorz teve cãibra e pegou carona num carro. Desceu bem depois, voltou a correr... e cruzou a linha em primeiro.",
+      "fala": "Perto do quilômetro quinze, o americano Fred Lorz teve cãibra e pegou carona num carro. Desceu bem depois, voltou a correr... e cruzou a linha em primeiro.",
+      "velocidade": "+9%"
+    },
+    {
+      "id": "lorz2",
+      "texto": "Foi aplaudido como campeão, até descobrirem a carona.",
+      "velocidade": "+6%",
+      "tom": "-4Hz"
+    },
+    {
+      "id": "hicks",
+      "texto": "O ouro ficou com Thomas Hicks, que no caminho recebeu clara de ovo, conhaque e estricnina: veneno de rato, usado em dose pequena como estimulante.",
+      "fala": "O ouro ficou com Tômas Ríks, que no caminho recebeu clara de ovo, conhaque e estricnina: veneno de rato, usado em dose pequena como estimulante.",
+      "velocidade": "+9%"
+    },
+    {
+      "id": "hicks2",
+      "texto": "Ele chegou alucinando, praticamente carregado.",
+      "velocidade": "+8%",
+      "tom": "-4Hz"
+    },
+    {
+      "id": "carvajal",
+      "texto": "O cubano Félix Carvajal, dizem, perdeu o dinheiro num jogo de dados, chegou de carona e correu de calça e sapato. No caminho, comeu maçãs podres, passou mal, tirou um cochilo... e ainda terminou em quarto.",
+      "velocidade": "+10%"
+    },
+    {
+      "id": "resto",
+      "texto": "Um sul-africano saiu mais de um quilômetro da rota, fugindo de cachorro. E metade nem terminou.",
+      "velocidade": "+9%"
+    },
+    {
+      "id": "fecho",
+      "texto": "Ah, e o Fred Lorz foi banido, pediu desculpas... e no ano seguinte venceu a Maratona de Boston. Correndo, dessa vez.",
+      "fala": "Ah, e o Fred Lorz foi banido, pediu desculpas... e no ano seguinte venceu a Maratona de Bóston. Correndo, dessa vez.",
+      "velocidade": "+8%",
+      "tom": "-4Hz"
+    },
+    {
+      "id": "cta",
+      "texto": "Segue pra mais curiosidades aleatórias."
+    }
+  ]
+}
