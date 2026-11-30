@@ -42,9 +42,13 @@ Cada etapa tem critério objetivo e reprova sozinha:
    - Ele reprova o que cair atrás da interface do TikTok: abas do topo, nome e descrição embaixo, botões da direita.
    - As legendas da série subiram de y = 1545 para y = 1400 por causa disso.
    - A primeira rodada achou 5 textos invadindo os botões ou as bordas; a versão final tem 0.
-4. **Imagem.**
+4. **Imagem.** A revisão visual (um quadro a cada 2 s do arquivo final, mais quadros-chave em tamanho real) encontrou e corrigiu:
    - Fotos pequenas (o carro tem 450 px de largura) ficavam borradas em tela cheia. Elas agora aparecem como cópias impressas sobre a mesa do arquivo, sem ampliar demais.
-   - Revisão visual de quadros ao longo de todo o vídeo.
+   - Os círculos de destaque não apareciam: o `@napi-rs/canvas` não desenha elipse com ângulo inicial negativo, e o início do traço passou para a rotação. Nenhuma checagem automática pegaria isso.
+   - As etiquetas de museu ficavam ilegíveis sobre o jornal claro e ganharam uma placa escura translúcida.
+   - A data ficava ilegível sobre o céu claro da foto da Exposição e ganhou um fundo escuro suave.
+   - O retrato de Hicks tinha uma faixa branca da página no topo, e o recorte foi refeito.
+   - O placar "32 largaram, 14 terminaram" ficava pouco tempo na tela e agora fica mais.
 5. **Arquivo final** (`src/qc.py`):
    - Vídeo: resolução, quadros por segundo, número de quadros, duração, codecs, faststart, tamanho, quadros pretos e imagem congelada.
    - Som: loudness, pico verdadeiro, saturação, sincronia entre áudio e vídeo, e voz × fundo na faixa da fala.

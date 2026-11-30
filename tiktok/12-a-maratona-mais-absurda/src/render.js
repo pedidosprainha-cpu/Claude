@@ -226,6 +226,8 @@ const HAZE = (() => { // textura de névoa (enxofre) em baixa resolução
 function museum(ctx, title, meta, a, y = 330) { // etiqueta de museu (também é o crédito)
   if (a <= 0) return;
   ctx.save(); ctx.globalAlpha *= a;
+  ctx.font = `italic 400 44px ${SERIF_I}`; const wt = ctx.measureText(title).width; ctx.font = `17px ${MONO}`; ctx.letterSpacing = '3px'; const wm = ctx.measureText(meta).width; ctx.letterSpacing = '0px';
+  ctx.fillStyle = 'rgba(8,6,4,0.6)'; rr(ctx, 52, y - 58, Math.max(wt, wm) + 66, 108, 12); ctx.fill();
   ctx.fillStyle = 'rgba(255,240,215,0.85)'; ctx.fillRect(70, y - 46, 3, 74);
   text(ctx, title, 92, y, { font: `italic 400 44px ${SERIF_I}`, color: '#fff3e0', shadow: 16 });
   text(ctx, meta, 94, y + 34, { font: `17px ${MONO}`, color: 'rgba(240,228,205,0.85)', spacing: 3, shadow: 10 });
@@ -261,7 +263,8 @@ function anel(ctx, x, y, r, a, lt, col = '#fff3e0') { // marcação feita à mã
   const p = easeOutCubic(a);
   ctx.save(); ctx.globalAlpha *= Math.min(1, a * 1.5); ctx.strokeStyle = col; ctx.lineWidth = 5; ctx.lineCap = 'round';
   ctx.shadowColor = 'rgba(0,0,0,0.7)'; ctx.shadowBlur = 10;
-  ctx.beginPath(); ctx.ellipse(x, y, r * (1.05 + 0.03 * Math.sin(lt * 4)), r * 1.25, -0.08, -1.2, -1.2 + 6.6 * p); ctx.stroke(); ctx.restore();
+  // atenção: o @napi-rs/canvas não desenha elipse com ângulo inicial negativo; o início do traço vai na rotação
+  ctx.beginPath(); ctx.ellipse(x, y, r * (1.05 + 0.03 * Math.sin(lt * 4)), r * 1.25, -1.28, 0, Math.min(6.6, 6.6 * p)); ctx.stroke(); ctx.restore();
 }
 function rotulo(ctx, x, y, s, a, rot = -0.05) { // rótulo de farmácia de época, desenhado (ilustrativo)
   if (a <= 0) return;
@@ -390,7 +393,11 @@ S.hook = {
 S.contexto = {
   async bg(ctx, t, lt) {
     const t1 = M.calor - 0.15, t2 = M.poeira - 0.15, fim = SCN.agua.t0;
-    if (t < t1) kb(ctx, IMG.exposicao_1904, (t - SCN.contexto.t0) / (t1 - SCN.contexto.t0), { x: 0.5, y: 0.45, z: 1.0 }, { x: 0.5, y: 0.4, z: 1.18 });
+    if (t < t1) {
+      kb(ctx, IMG.exposicao_1904, (t - SCN.contexto.t0) / (t1 - SCN.contexto.t0), { x: 0.5, y: 0.45, z: 1.0 }, { x: 0.5, y: 0.4, z: 1.18 });
+      const g = ctx.createRadialGradient(540, 900, 40, 540, 900, 620); g.addColorStop(0, 'rgba(10,6,2,0.62)'); g.addColorStop(1, 'rgba(10,6,2,0)');
+      ctx.fillStyle = g; ctx.fillRect(0, 300, W, 1200);
+    }
     else if (t < t2) {
       foto(ctx, IMG.primeira_volta_1904, (t - t1) / (t2 - t1), { cy: 800, rot: -0.015, z0: 1.15, z1: 1.35, f0: [0.4, 0.5], f1: [0.5, 0.5] });
       ondular(ctx, ctx.canvas, 3.5, 0.02, t, { faixa: 8 });
@@ -549,9 +556,9 @@ S.resto = {
       tag(ctx, 'LEN TAU, DA ÁFRICA DO SUL', 470, sstep(Wt('resto', 1), Wt('resto', 1) + 0.3, t));
       tag(ctx, 'CERCA DE 1,6 km FORA DA ROTA, FUGINDO DE CACHORRO', 530, sstep(M.cachorro, M.cachorro + 0.3, t), { size: 19 });
     } else {
-      placar(ctx, t, clamp((t - M.metade) / 1.6), sstep(t1, t1 + 0.3, t));
-      tag(ctx, 'LARGARAM 32 · TERMINARAM 14', 470, sstep(M.metade + 0.4, M.metade + 0.8, t));
-      text(ctx, 'RESULTADO OFICIAL (OLYMPEDIA)', 540, 1290, { font: `18px ${MONO}`, color: 'rgba(240,228,205,0.75)', align: 'center', spacing: 4, alpha: sstep(M.metade + 0.6, M.metade + 1.0, t) });
+      placar(ctx, t, clamp((t - M.metade) / 0.9), sstep(t1, t1 + 0.25, t));
+      tag(ctx, 'LARGARAM 32 · TERMINARAM 14', 470, sstep(M.metade + 0.15, M.metade + 0.45, t));
+      text(ctx, 'RESULTADO OFICIAL (OLYMPEDIA)', 540, 1290, { font: `18px ${MONO}`, color: 'rgba(240,228,205,0.75)', align: 'center', spacing: 4, alpha: sstep(M.metade + 0.3, M.metade + 0.6, t) });
     }
   },
 };
@@ -568,7 +575,7 @@ S.fecho = {
     if (t < t1) carimbo(ctx, 'BANIDO', 540, 1150, sstep(M.banido, M.banido + 0.3, t), -0.1, 80);
     else {
       museum(ctx, 'New-York Tribune, 20/04/1905', 'LIBRARY OF CONGRESS (CHRONICLING AMERICA)', sstep(t1 + 0.2, t1 + 0.5, t), 260);
-      tag(ctx, 'BOSTON, 1905 · 2 h 38 min 25 s', 1270, sstep(t1 + 0.4, t1 + 0.8, t));
+      tag(ctx, 'BOSTON, 1905 · 2 h 38 min 25 s', 1305, sstep(t1 + 0.4, t1 + 0.8, t));
     }
   },
 };
@@ -584,7 +591,7 @@ const SCENES = [
   { name: 'hicks', t0: L.hicks.start - 0.3, tr: 'dissolve' },
   { name: 'carvajal', t0: L.carvajal.start - 0.35, tr: 'dissolve' },
   { name: 'resto', t0: L.resto.start - 0.35, tr: 'dissolve' },
-  { name: 'fecho', t0: L.fecho.start - 0.4, tr: 'dissolve' },
+  { name: 'fecho', t0: L.fecho.start - 0.15, tr: 'dissolve' },
   { name: 'cta', t0: L.cta.start - 0.45, tr: 'dissolve' },
   { name: 'hook', t0: TL.total - 0.5, local0: TL.total, tr: 'dissolve' },
 ];
