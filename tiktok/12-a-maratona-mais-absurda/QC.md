@@ -9,7 +9,7 @@ Resultado: **APROVADO** (21 de 21 itens)
 | vídeo | nº de quadros | 2428 | = 2428 da linha do tempo | ✅ |
 | vídeo | duração | 80.93 s | ≈ 80.92 s | ✅ |
 | vídeo | codecs | h264/yuv420p + aac | h264 yuv420p + aac | ✅ |
-| vídeo | tamanho do arquivo | 26.0 MB | < 60 MB (GitHub aceita até 100) | ✅ |
+| vídeo | tamanho do arquivo | 25.9 MB | < 60 MB (GitHub aceita até 100) | ✅ |
 | vídeo | faststart (moov no início) | sim | moov antes de mdat | ✅ |
 | vídeo | quadros pretos | 0 trechos [] | nenhum trecho preto ≥ 0,15 s | ✅ |
 | vídeo | imagem congelada | 0 trechos [] | nenhum trecho parado ≥ 2 s | ✅ |
